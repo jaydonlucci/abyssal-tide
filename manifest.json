@@ -1,0 +1,25 @@
+{
+  "name": "Abyssal Tide",
+  "short_name": "Abyssal Tide",
+  "description": "A bioluminescent deep-sea eel arena. Grow, boost, and survive the trench.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#020b18",
+  "theme_color": "#020b18",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
