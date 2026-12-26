@@ -1,5 +1,5 @@
 /* Abyssal Tide service worker: cache-first offline play */
-const CACHE = 'abyssal-tide-v1';
+const CACHE = 'abyssal-tide-v2';
 const ASSETS = [
   './',
   './index.html',
