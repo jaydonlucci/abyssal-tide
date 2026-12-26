@@ -1,0 +1,229 @@
+{
+  "game": "Abyssal Tide v3",
+  "folder": "/workspace/abyssal-tide-assets",
+  "style": "Bold bioluminescent deep-sea cartoon/painted sprites on transparent backgrounds; free VFX and water tiles are procedural pixel art.",
+  "credits": {
+    "spent": 43,
+    "budgetMax": 45,
+    "breakdown": [
+      {
+        "tool": "generate_image",
+        "asset": "jellyfish",
+        "model": "flux2-klein",
+        "credits": 1,
+        "voidlessId": 131001
+      },
+      {
+        "tool": "animate_sprite",
+        "asset": "jellyfish",
+        "credits": 20,
+        "voidlessId": 131001
+      },
+      {
+        "tool": "generate_image",
+        "asset": "apex crown",
+        "model": "flux2-klein",
+        "credits": 1,
+        "voidlessId": 131003
+      },
+      {
+        "tool": "animate_sprite",
+        "asset": "apex crown",
+        "credits": 20,
+        "voidlessId": 131003
+      },
+      {
+        "tool": "generate_image",
+        "asset": "manta ray",
+        "model": "flux2-klein",
+        "credits": 1,
+        "voidlessId": 131004
+      },
+      {
+        "tool": "liquid_tiles / generate_vfx / generate_sound / compose_music / secondary_motion",
+        "credits": 0
+      }
+    ],
+    "creditsLeftAfter": 17
+  },
+  "assets": [
+    {
+      "filename": "water_caustics_sheet.png",
+      "role": "seamless looping deep abyssal water caustic tile",
+      "type": "sprite_sheet",
+      "width": 1024,
+      "height": 64,
+      "frames": 16,
+      "cols": 16,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "fps": 10,
+      "loop": true,
+      "transparent": false,
+      "voidlessId": 130986,
+      "notes": "Pixel-art ocean tile from liquid_tiles, palette #020814 #06243a #0b4d6a accent #1ad4d0. Opaque. Tile it across the arena and advance frames at 10 fps. Draw with imageSmoothingEnabled=false if kept pixel-crisp, or allow smoothing for a softer look."
+    },
+    {
+      "filename": "vfx_orb_burst_sheet.png",
+      "role": "orb pickup sparkle burst",
+      "type": "sprite_sheet",
+      "width": 896,
+      "height": 64,
+      "frames": 14,
+      "cols": 14,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "fps": 15,
+      "loop": false,
+      "transparent": true,
+      "voidlessId": 130991,
+      "notes": "Procedural pixel VFX, violet/cyan sparkle burst. Play once. Scale up in canvas; nearest-neighbor keeps pixels crisp."
+    },
+    {
+      "filename": "vfx_vortex_portal_sheet.png",
+      "role": "#1 level-advancement vortex / portal ring",
+      "type": "sprite_sheet",
+      "width": 1024,
+      "height": 64,
+      "frames": 16,
+      "cols": 16,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "fps": 12,
+      "loop": true,
+      "transparent": true,
+      "voidlessId": 130988,
+      "notes": "Procedural cyan swirling portal. Loop while the worm is launched into the next bigger circle."
+    },
+    {
+      "filename": "vfx_death_shatter_sheet.png",
+      "role": "worm defeat burst / dissolve",
+      "type": "sprite_sheet",
+      "width": 896,
+      "height": 64,
+      "frames": 14,
+      "cols": 14,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "fps": 15,
+      "loop": false,
+      "transparent": true,
+      "voidlessId": 130989,
+      "notes": "Procedural cyan burst that expands into a ring and dissolves. Not literal shard fragments. Play once. A later free prompt for crystal shatter returned the same cyan_burst recipe."
+    },
+    {
+      "filename": "vfx_boost_spark_sheet.png",
+      "role": "boost plasma spark",
+      "type": "sprite_sheet",
+      "width": 896,
+      "height": 64,
+      "frames": 14,
+      "cols": 14,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "fps": 15,
+      "loop": false,
+      "transparent": true,
+      "voidlessId": 130992,
+      "notes": "Procedural magenta/pink plasma burst, not a directional trail. Spawn short-lived copies behind the boosting worm rather than expecting a trail sheet."
+    },
+    {
+      "filename": "creature_jellyfish_sheet.png",
+      "role": "ambient bioluminescent jellyfish swim loop",
+      "type": "sprite_sheet",
+      "width": 1024,
+      "height": 1024,
+      "frames": 16,
+      "cols": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 12,
+      "loop": true,
+      "transparent": true,
+      "voidlessId": 131001,
+      "notes": "Source animation frames were 512x512 and were downscaled to 256x256 for mobile. Order is row-major, left to right, top to bottom. Side/three-quarter view rather than strict top-down. Transparent background."
+    },
+    {
+      "filename": "apex_crown_sheet.png",
+      "role": "#1 Apex Leviathan crown glow pulse",
+      "type": "sprite_sheet",
+      "width": 1024,
+      "height": 1024,
+      "frames": 16,
+      "cols": 4,
+      "rows": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 10,
+      "loop": true,
+      "transparent": true,
+      "voidlessId": 131003,
+      "notes": "Gold and electric-cyan coral crown emblem with a banner reading APEX LEVIATHAN. Glow pulses brighter on alternating rows. Source frames 512x512, packed at 256x256, row-major. Transparent background."
+    },
+    {
+      "filename": "creature_manta.png",
+      "role": "ambient gliding bioluminescent manta ray",
+      "type": "image",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "cols": 1,
+      "rows": 1,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "fps": 0,
+      "loop": false,
+      "transparent": true,
+      "voidlessId": 131004,
+      "notes": "Static fallback. secondary_motion (free) ran, but it only shifted the teal wing markings and left vertical streak artifacts, so the animated sheet was not kept. Animate in canvas with a slow vertical bob, slight rotation, and a gentle scale pulse on the wings."
+    },
+    {
+      "filename": "sfx_eat.mp3",
+      "role": "orb pickup pop",
+      "type": "audio",
+      "durationSec": 0.45,
+      "notes": "Free Monarch bubbles, HQ, mono MP3 96 kbps. Source WAV was 0.45 s; MP3 container reports ~0.50 s because of encoder padding."
+    },
+    {
+      "filename": "sfx_boost.mp3",
+      "role": "boost whoosh / surge",
+      "type": "audio",
+      "durationSec": 0.7,
+      "notes": "Free Monarch underwater whoosh, HQ, mono MP3 96 kbps."
+    },
+    {
+      "filename": "sfx_vortex.mp3",
+      "role": "portal surge / level-up sweep",
+      "type": "audio",
+      "durationSec": 1.6,
+      "notes": "Free Monarch teleport with water material, HQ, mono MP3 96 kbps."
+    },
+    {
+      "filename": "sfx_kill.mp3",
+      "role": "defeat burst pop",
+      "type": "audio",
+      "durationSec": 0.8,
+      "notes": "Free Monarch underwater explosion, HQ, mono MP3 96 kbps."
+    },
+    {
+      "filename": "sfx_crown.mp3",
+      "role": "#1 Apex Leviathan fanfare",
+      "type": "audio",
+      "durationSec": 2.2,
+      "notes": "Free Monarch victory fanfare, HQ, mono MP3 112 kbps."
+    },
+    {
+      "filename": "music_abyss.mp3",
+      "role": "deep-sea ambient loop",
+      "type": "audio",
+      "durationSec": 26.67,
+      "notes": "Free Monarch ambient/dark loop, 72 bpm, D minor, no drums, stereo MP3 112 kbps, 374 KB. Source WAV was a seamless 26.67 s loop. MP3 encoding adds ~25 ms of start padding, so a plain loop may click; use a short crossfade or Web Audio loop points if the seam is audible."
+    }
+  ]
+}

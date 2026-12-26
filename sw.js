@@ -1,11 +1,26 @@
 /* Abyssal Tide service worker: cache-first offline play */
-const CACHE = 'abyssal-tide-v2';
+const CACHE = 'abyssal-tide-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/manifest.json',
+  './assets/water_caustics_sheet.png',
+  './assets/vfx_orb_burst_sheet.png',
+  './assets/vfx_boost_spark_sheet.png',
+  './assets/vfx_vortex_portal_sheet.png',
+  './assets/vfx_death_shatter_sheet.png',
+  './assets/creature_jellyfish_sheet.png',
+  './assets/creature_manta.png',
+  './assets/apex_crown_sheet.png',
+  './assets/sfx_eat.mp3',
+  './assets/sfx_boost.mp3',
+  './assets/sfx_vortex.mp3',
+  './assets/sfx_kill.mp3',
+  './assets/sfx_crown.mp3',
+  './assets/music_abyss.mp3'
 ];
 
 self.addEventListener('install', (event) => {
