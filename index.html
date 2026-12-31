@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Abyssal Tide">
-<title>Abyssal Tide v3</title>
+<title>Abyssal Tide v4</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -31,9 +31,13 @@
   .pill { border-radius: 14px; padding: 6px 12px; min-width: 74px; text-align: center; }
   .pill .lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #8fd6ea; opacity: 0.85; }
   .pill .val { font-size: 20px; font-weight: 700; color: #e8fdff; text-shadow: 0 0 10px rgba(95, 245, 255, 0.6); line-height: 1.15; }
-  #muteBtn { pointer-events: auto; width: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-    font-size: 20px; cursor: pointer; touch-action: manipulation; color: #bff6ff; }
-  #muteBtn:active { transform: scale(0.94); }
+  .muteToggle { pointer-events: auto; min-width: 44px; min-height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; cursor: pointer; touch-action: manipulation; color: #bff6ff;
+    border: 1px solid rgba(120, 230, 255, 0.28); background: var(--glass); padding: 0 12px; }
+  .muteToggle .ico { font-size: 18px; line-height: 1; }
+  .muteToggle:active { transform: scale(0.94); }
+  #muteBtn { width: auto; }
+  #startMuteBtn { margin: 12px auto 0; width: min(220px, 100%); }
   #careerPill .val { color: #fff27a; text-shadow: 0 0 10px rgba(255, 242, 122, 0.55); }
   #tierPill .val { font-size: 16px; letter-spacing: 0.5px; padding-top: 2px; }
   #bestPill .val { font-size: 13px; letter-spacing: 0.4px; padding-top: 4px; }
@@ -120,10 +124,40 @@
     #skins { grid-template-columns: repeat(6, 1fr); } .btn { margin-top: 10px; padding: 11px; }
     #sonarWrap { width: 96px; height: 96px; } #boostBtn { width: 92px; height: 92px; }
   }
-  @media (max-width: 420px) { #board { width: 142px; font-size: 12px; } .pill { min-width: 52px; padding: 4px 7px; } .pill .val { font-size: 15px; }
-    #stats { flex-wrap: wrap; max-width: calc(100vw - 156px); } #bestPill { display: none; } #zonePill .val { font-size: 11px; }
-    #apexBadge { top: calc(var(--safe-t) + 118px); } }
-  @media (max-width: 920px) { #stats { flex-wrap: wrap; max-width: min(68vw, 620px); } .pill { min-width: 58px; padding: 5px 8px; } .pill .val { font-size: 16px; } #zonePill .val { font-size: 12px; } }
+  @media (max-width: 420px) { #board { width: 118px; font-size: 11px; padding: 7px 8px; right: calc(var(--safe-r) + 8px); } .pill { min-width: 46px; padding: 4px 6px; } .pill .val { font-size: 14px; }
+    #stats { flex-wrap: wrap; max-width: calc(100vw - 142px); gap: 6px; left: calc(var(--safe-l) + 8px); } #bestPill { display: none; } #zonePill .val { font-size: 10px; }
+    #apexBadge { top: calc(var(--safe-t) + 122px); font-size: 11px; padding: 5px 10px; }
+    #muteBtn .lbl { display: none; } #muteBtn { min-width: 40px; padding: 0 8px; }
+    #sonarWrap { width: 108px; height: 108px; } #boostBtn { width: 96px; height: 96px; right: calc(var(--safe-r) + 14px); bottom: calc(var(--safe-b) + 14px); }
+    #startOverlay .card { padding: 12px 12px 10px; } .title { font-size: 30px; letter-spacing: 2px; }
+    #preview { height: 88px; } #startMuteBtn { margin-top: 8px; min-height: 40px; }
+    .sectionLbl { margin: 8px 0 5px; } .btn { margin-top: 10px; padding: 12px; font-size: 18px; }
+    .tips { font-size: 11px; } }
+  @media (max-width: 920px) { #stats { flex-wrap: wrap; max-width: min(62vw, 560px); } .pill { min-width: 56px; padding: 5px 8px; } .pill .val { font-size: 16px; } #zonePill .val { font-size: 12px; } }
+  /* Galaxy Z Fold 8 unfolded ~900×840: keep HUD, board, sonar and boost from colliding */
+  @media (min-width: 700px) and (max-width: 980px) and (min-height: 700px) {
+    #stats { max-width: min(58vw, 520px); gap: 7px; }
+    #board { width: 176px; }
+    #startOverlay .card { width: min(820px, 100%); padding: 14px 18px 12px; }
+    #skins { grid-template-columns: repeat(5, 1fr); }
+    .custGrid { grid-template-columns: 1fr 1fr; }
+    #preview { height: 108px; }
+    #sonarWrap { width: 118px; height: 118px; }
+    #boostBtn { width: 104px; height: 104px; }
+    .title { font-size: 40px; } .sectionLbl { margin: 8px 0 5px; }
+    .btn { margin-top: 10px; padding: 12px; }
+  }
+  @media (min-width: 1100px) {
+    #startOverlay .card { width: min(780px, 100%); padding: 16px 20px 14px; }
+    #board { width: 200px; }
+    #preview { height: 112px; }
+    .btn { margin-top: 12px; padding: 13px; }
+  }
+  @media (max-height: 860px) {
+    #startOverlay .card { padding-top: 12px; padding-bottom: 10px; }
+    #preview { height: 100px; }
+    .tips { font-size: 11px; margin-top: 6px; }
+  }
 
   /* Start-screen customizer */
   #startOverlay { align-items: flex-start; }
@@ -158,8 +192,26 @@
   #banner.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #banner .b1 { font-size: clamp(22px, 4.6vw, 42px); font-weight: 900; letter-spacing: 2px; color: #fff6c2; text-shadow: 0 0 18px rgba(255, 220, 110, 0.9), 0 2px 0 rgba(0,0,0,0.5); }
   #banner .b2 { margin-top: 6px; font-size: clamp(13px, 2.4vw, 20px); letter-spacing: 3px; color: #bff6ff; text-shadow: 0 0 12px rgba(95, 245, 255, 0.8); text-transform: uppercase; }
-  @media (max-width: 620px) { .custGrid { grid-template-columns: 1fr; } #skins { grid-template-columns: repeat(3, 1fr); } #preview { height: 112px; } }
+  @media (max-width: 620px) { .custGrid { grid-template-columns: 1fr; } #skins { grid-template-columns: repeat(4, 1fr); } #preview { height: 88px; } .skin .sn { font-size: 9px; } .skin canvas { height: 22px; } }
   @media (max-height: 520px) { #skins { grid-template-columns: repeat(5, 1fr); } #preview { height: 96px; } .custGrid { grid-template-columns: 1fr 1fr; } }
+  /* Keep Dive In on-screen without covering customizer chips */
+  @media (min-width: 700px) and (max-height: 860px) {
+    #startOverlay { padding-top: 10px; padding-bottom: 10px; }
+    #startOverlay .card { padding: 12px 18px 10px; }
+    .title { font-size: 36px; }
+    #preview { height: 92px; }
+    #startMuteBtn { margin-top: 8px; min-height: 40px; }
+    .sectionLbl, .custGrid .sectionLbl { margin: 7px 0 4px; }
+    .chip { min-height: 32px; padding: 6px 10px; }
+    .btn { margin-top: 10px; padding: 11px; font-size: 18px; }
+    .best { margin-top: 8px; }
+    .tips { margin-top: 6px; font-size: 11px; }
+  }
+  @media (max-width: 420px) {
+    #startOverlay .card { padding: 10px 12px 12px; }
+    #preview { height: 84px; }
+    .chip { min-height: 34px; padding: 6px 10px; }
+  }
 </style>
 </head>
 <body>
@@ -172,7 +224,7 @@
   <div class="pill glass" id="tierPill"><div class="lbl">Tier</div><div class="val" id="tierVal">I</div></div>
   <div class="pill glass" id="zonePill"><div class="lbl">Zone</div><div class="val" id="zoneVal">TIDE POOL</div></div>
   <div class="pill glass" id="bestPill"><div class="lbl">Best</div><div class="val" id="bestHud">T1 · 10</div></div>
-  <div id="muteBtn" class="glass" role="button" aria-label="Toggle sound and music">🔊</div>
+  <div id="muteBtn" class="glass muteToggle" role="button" aria-label="Toggle sound"><span class="ico">🔊</span><span class="lbl">Sound</span></div>
 </div>
 
 <div id="board" class="hud glass hidden">
@@ -190,7 +242,8 @@
 <div id="startOverlay" class="overlay">
   <div class="card">
     <div class="title">Abyssal Tide</div>
-    <div class="subtitle">Bioluminescent Deep-Sea Arena</div>
+    <div class="subtitle">Bioluminescent Deep-Sea Arena · v4</div>
+    <button type="button" id="startMuteBtn" class="muteToggle glass" aria-label="Toggle sound"><span class="ico">🔊</span><span class="lbl">Sound On</span></button>
     <div id="previewWrap"><canvas id="preview"></canvas><div id="previewName">You</div></div>
     <div class="custGrid">
       <div class="span2">
@@ -272,7 +325,11 @@ var SKINS = [
   { id: 'prism',   name: 'Midnight Prism',   colors: ['#ff5fd2', '#7a6bff', '#3df0ff', '#7dffb0', '#ffe45f'], glow: '#a98bff' },
   { id: 'rose',    name: 'Rose Quartz',      colors: ['#ffd6f2', '#ff6fc8', '#c23a9a'], glow: '#ff6fc8' },
   { id: 'ice',     name: 'Glacier Ice',      colors: ['#ffffff', '#bfe9ff', '#6fb6ff'], glow: '#bfe9ff' },
-  { id: 'lava',    name: 'Vent Lava',        colors: ['#ffe08a', '#ff5a1f', '#b3122a'], glow: '#ff6a2a' }
+  { id: 'lava',    name: 'Vent Lava',        colors: ['#ffe08a', '#ff5a1f', '#b3122a'], glow: '#ff6a2a' },
+  { id: 'lantern', name: 'Abyss Lantern',    colors: ['#fff4b0', '#7dffef', '#1ad4d0'], glow: '#7dffef' },
+  { id: 'hadal',   name: 'Hadal Magenta',    colors: ['#ffd0ff', '#ff4fd8', '#8a1cff'], glow: '#ff4fd8' },
+  { id: 'pearl',   name: 'Void Pearl',       colors: ['#ffffff', '#c8e8ff', '#6a8cff'], glow: '#d8f4ff' },
+  { id: 'sonar',   name: 'Sonar Lime',       colors: ['#f4ffb0', '#9dff4a', '#1adf9a'], glow: '#b8ff5a' }
 ];
 var PATTERNS = [
   { id: 'solid', name: 'Solid Glow' }, { id: 'stripes', name: 'Biolum Stripes' }, { id: 'spots', name: 'Starlight Spots' },
@@ -338,7 +395,7 @@ var ctx = canvas.getContext('2d', { alpha: false });
 var sonarCanvas = document.getElementById('sonar');
 var sctx = sonarCanvas.getContext('2d');
 var el = {};
-['stats', 'board', 'boardList', 'myRankTxt', 'myScoreTxt', 'sonarWrap', 'boostBtn', 'joy', 'joyKnob', 'muteBtn',
+['stats', 'board', 'boardList', 'myRankTxt', 'myScoreTxt', 'sonarWrap', 'boostBtn', 'joy', 'joyKnob', 'muteBtn', 'startMuteBtn',
  'lenVal', 'elimVal', 'careerVal', 'tierVal', 'bestHud', 'startOverlay', 'overOverlay', 'skins', 'nick', 'startBtn', 'againBtn', 'bestStart', 'bestTierStart',
  'goLen', 'goBest', 'goTier', 'goBestTier', 'goElims', 'goTime', 'newBest', 'goTitle', 'goCause',
  'zoneVal', 'zonePill', 'apexBadge', 'banner', 'banner1', 'banner2', 'preview', 'previewName', 'patterns', 'eyes', 'trails'].forEach(function (id) { el[id] = document.getElementById(id); });
@@ -396,41 +453,70 @@ function drawSheet(c, key, frame, cols, fw, fh, dx, dy, dw, dh, pixel) {
 }
 
 /* ======================= Audio ======================= */
+var AUDIO_FILES = {
+  underwater_ambience: './assets/audio/underwater_ambience.mp3',
+  eat_grow: './assets/audio/eat_grow.mp3',
+  boost_dash: './assets/audio/boost_dash.mp3',
+  takedown: './assets/audio/takedown.mp3',
+  ui_click: './assets/audio/ui_click.mp3',
+  sfx_eat: './assets/sfx_eat.mp3',
+  sfx_boost: './assets/sfx_boost.mp3',
+  sfx_vortex: './assets/sfx_vortex.mp3',
+  sfx_kill: './assets/sfx_kill.mp3',
+  sfx_crown: './assets/sfx_crown.mp3',
+  music_abyss: './assets/music_abyss.mp3'
+};
 var AudioFX = {
-  ctx: null, master: null, sfxGain: null, musicGain: null,
+  ctx: null, master: null, sfxGain: null, musicGain: null, ambGain: null,
   muted: lsGet('abyssalTide.muted', '0') === '1',
   noiseBuf: null, lastEat: 0, boostSrc: null, boostGain: null,
-  buffers: {}, musicSrc: null, loading: false, unlocked: false,
+  buffers: {}, musicSrc: null, ambSrc: null, htmlAmb: null, loading: false, unlocked: false,
+  reachable: {},
   init: function () {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); this.unlocked = true; this.startMusic(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.unlocked = true; this.startAmbience(); this.startMusic(); return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { this.unlockHtml(); return; }
     try {
       this.ctx = new AC();
       this.master = this.ctx.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.7;
-      this.sfxGain = this.ctx.createGain(); this.sfxGain.gain.value = 0.85;
-      this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.38;
-      var lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
-      this.sfxGain.connect(this.master); this.musicGain.connect(this.master);
+      this.master.gain.value = this.muted ? 0 : 0.78;
+      this.sfxGain = this.ctx.createGain(); this.sfxGain.gain.value = 0.9;
+      this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.16;
+      this.ambGain = this.ctx.createGain(); this.ambGain.gain.value = 0.45;
+      var lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200;
+      this.sfxGain.connect(this.master); this.musicGain.connect(this.master); this.ambGain.connect(this.master);
       this.master.connect(lp); lp.connect(this.ctx.destination);
       var len = this.ctx.sampleRate * 1.2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
       for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       this.noiseBuf = buf;
       this.unlocked = true;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
       this.loadSamples();
-    } catch (e) { this.ctx = null; }
+    } catch (e) { this.ctx = null; this.unlockHtml(); }
+  },
+  unlockHtml: function () {
+    this.unlocked = true;
+    this.startHtmlAmbience();
   },
   loadSamples: function () {
     if (!this.ctx || this.loading) return;
     this.loading = true;
     var self = this;
-    ['sfx_eat', 'sfx_boost', 'sfx_vortex', 'sfx_kill', 'sfx_crown', 'music_abyss'].forEach(function (name) {
-      fetch('./assets/' + name + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); })
-        .then(function (ab) { return self.ctx.decodeAudioData(ab.slice(0)); })
+    Object.keys(AUDIO_FILES).forEach(function (name) {
+      fetch(AUDIO_FILES[name]).then(function (r) {
+        self.reachable[name] = !!(r && r.ok);
+        return r.ok ? r.arrayBuffer() : Promise.reject();
+      }).then(function (ab) { return self.ctx.decodeAudioData(ab.slice(0)); })
         .then(function (decoded) {
           self.buffers[name] = decoded;
+          if (name === 'underwater_ambience') self.startAmbience();
           if (name === 'music_abyss') self.startMusic();
-        }).catch(function () {});
+        }).catch(function () {
+          if (name === 'underwater_ambience') self.startHtmlAmbience();
+        });
     });
   },
   playBuf: function (name, gain, rate) {
@@ -443,8 +529,44 @@ var AudioFX = {
       return true;
     } catch (e) { return false; }
   },
+  playHtml: function (name, volume, rate) {
+    if (this.muted || !AUDIO_FILES[name]) return false;
+    try {
+      var a = new Audio(AUDIO_FILES[name]);
+      a.volume = clamp(volume == null ? 0.6 : volume, 0, 1);
+      if (rate) a.playbackRate = rate;
+      a.play().catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  },
+  startAmbience: function () {
+    if (this.muted) return;
+    if (this.ctx && this.buffers.underwater_ambience && !this.ambSrc) {
+      try {
+        var src = this.ctx.createBufferSource();
+        src.buffer = this.buffers.underwater_ambience;
+        src.loop = true;
+        src.loopStart = 0;
+        src.loopEnd = Math.max(0.05, src.buffer.duration);
+        src.connect(this.ambGain);
+        src.start(0);
+        this.ambSrc = src;
+        return;
+      } catch (e) { this.ambSrc = null; }
+    }
+    this.startHtmlAmbience();
+  },
+  startHtmlAmbience: function () {
+    if (this.muted || this.htmlAmb) return;
+    try {
+      var a = new Audio(AUDIO_FILES.underwater_ambience);
+      a.loop = true; a.volume = 0.45; a.preload = 'auto';
+      a.play().catch(function () {});
+      this.htmlAmb = a;
+    } catch (e) { this.htmlAmb = null; }
+  },
   startMusic: function () {
-    if (!this.ctx || this.musicSrc || !this.buffers.music_abyss) return;
+    if (!this.ctx || this.musicSrc || !this.buffers.music_abyss || this.muted) return;
     try {
       var src = this.ctx.createBufferSource();
       src.buffer = this.buffers.music_abyss;
@@ -456,15 +578,42 @@ var AudioFX = {
       this.musicSrc = src;
     } catch (e) { this.musicSrc = null; }
   },
+  syncMuteUi: function () {
+    var m = this.muted;
+    var icon = m ? '🔇' : '🔊';
+    if (el.muteBtn) {
+      el.muteBtn.innerHTML = '<span class="ico">' + icon + '</span><span class="lbl">' + (m ? 'Muted' : 'Sound') + '</span>';
+      el.muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+    }
+    if (el.startMuteBtn) {
+      el.startMuteBtn.innerHTML = '<span class="ico">' + icon + '</span><span class="lbl">' + (m ? 'Sound Off' : 'Sound On') + '</span>';
+      el.startMuteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+    }
+  },
   setMuted: function (m) {
     this.muted = m; lsSet('abyssalTide.muted', m ? '1' : '0');
-    if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.7, this.ctx.currentTime, 0.02);
-    el.muteBtn.textContent = m ? '🔇' : '🔊';
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.78, this.ctx.currentTime, 0.02);
+    if (this.htmlAmb) {
+      this.htmlAmb.muted = m;
+      if (m) { try { this.htmlAmb.pause(); } catch (e) {} }
+      else { this.htmlAmb.play().catch(function () {}); }
+    }
+    if (!m) { this.startAmbience(); this.startMusic(); }
+    this.syncMuteUi();
+  },
+  click: function () {
+    if (!this.playBuf('ui_click', 0.45, 1)) this.playHtml('ui_click', 0.45, 1);
   },
   eat: function (big) {
-    if (!this.ctx || this.muted) return;
-    var t = this.ctx.currentTime; if (t - this.lastEat < 0.045) return; this.lastEat = t;
-    if (this.playBuf('sfx_eat', big ? 0.72 : 0.5, big ? 0.92 : 1.05 + Math.random() * 0.08)) return;
+    if (this.muted) return;
+    var t = this.ctx ? this.ctx.currentTime : 0;
+    if (this.ctx && t - this.lastEat < 0.045) return;
+    this.lastEat = t;
+    var rate = (big ? 0.94 : 1.02) + Math.random() * 0.12;
+    if (this.playBuf('eat_grow', big ? 0.62 : 0.55, rate)) return;
+    if (this.playBuf('sfx_eat', big ? 0.72 : 0.5, rate)) return;
+    if (this.playHtml('eat_grow', big ? 0.62 : 0.55, rate)) return;
+    if (!this.ctx) return;
     var o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = 'sine';
     var f = (big ? 420 : 620) + Math.random() * 160;
@@ -474,10 +623,13 @@ var AudioFX = {
     o.connect(g); g.connect(this.sfxGain); o.start(t); o.stop(t + 0.14);
   },
   boost: function (on) {
-    if (!this.ctx) return;
-    var t = this.ctx.currentTime;
+    if (!this.ctx && !this.unlocked) return;
+    var t = this.ctx ? this.ctx.currentTime : 0;
     if (on && !this.boostSrc) {
-      this.playBuf('sfx_boost', 0.55, 1);
+      if (!this.playBuf('boost_dash', 0.75, 1)) {
+        if (!this.playBuf('sfx_boost', 0.55, 1)) this.playHtml('boost_dash', 0.75, 1);
+      }
+      if (!this.ctx || !this.noiseBuf) return;
       var src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf; src.loop = true;
       var bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 0.8;
       var g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.10, t + 0.12);
@@ -507,20 +659,26 @@ var AudioFX = {
     });
   },
   elim: function () {
-    if (!this.ctx || this.muted) return;
-    if (!this.playBuf('sfx_kill', 0.7, 1)) {
-      var t = this.ctx.currentTime;
-      var o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.35);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
-      o.connect(g); g.connect(this.sfxGain); o.start(t); o.stop(t + 0.5);
+    if (this.muted) return;
+    if (!this.playBuf('takedown', 0.8, 1) && !this.playBuf('sfx_kill', 0.7, 1)) {
+      if (!this.playHtml('takedown', 0.8, 1) && this.ctx) {
+        var t = this.ctx.currentTime;
+        var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.35);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        o.connect(g); g.connect(this.sfxGain); o.start(t); o.stop(t + 0.5);
+      }
     }
     this.sonar(false);
   },
   vortex: function () { this.playBuf('sfx_vortex', 0.85, 1); this.sonar(false); },
   crown: function () { this.playBuf('sfx_crown', 0.8, 1); }
 };
-el.muteBtn.textContent = AudioFX.muted ? '🔇' : '🔊';
+AudioFX.syncMuteUi();
+function unlockAudio() { AudioFX.init(); }
+['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
+  document.addEventListener(ev, unlockAudio, { passive: true });
+});
 
 /* ======================= Background cache ======================= */
 var bgCanvas = document.createElement('canvas');
@@ -536,7 +694,20 @@ function buildBackground() {
   b.fillStyle = v; b.fillRect(0, 0, VW, VH);
 }
 var snow = [];
-for (var si = 0; si < 150; si++) snow.push({ x: Math.random(), y: Math.random(), z: rand(0.25, 1), s: rand(0.6, 2.2), ph: rand(0, TAU) });
+for (var si = 0; si < 120; si++) snow.push({ x: Math.random(), y: Math.random(), z: rand(0.25, 1), s: rand(0.6, 2.2), ph: rand(0, TAU) });
+var plankton = [];
+for (var pi = 0; pi < 70; pi++) plankton.push({
+  x: Math.random(), y: Math.random(), z: rand(0.18, 0.85), s: rand(1.1, 3.4),
+  ph: rand(0, TAU), hue: pick(['#7dffe0', '#6fd2ff', '#c9b6ff', '#ffe27a', '#ff9ad6'])
+});
+var shake = { t: 0, mag: 0, max: 0.18 };
+var camPunch = 0;
+function addShake(mag, dur) {
+  shake.mag = Math.max(shake.mag, mag);
+  shake.t = Math.max(shake.t, dur || 0.16);
+  shake.max = Math.max(shake.max, shake.t);
+}
+function addCamPunch(v) { camPunch = Math.min(0.22, camPunch + v); }
 var causticCanvas = document.createElement('canvas');
 (function () {
   causticCanvas.width = 256; causticCanvas.height = 256;
@@ -717,9 +888,13 @@ function updateEel(s, dt) {
     }
     s.boostTimer -= dt;
     if (s.boostTimer <= 0) {
-      s.boostTimer = 0.035;
+      s.boostTimer = 0.032;
       var tl = s.circles[s.circles.length - 1] || s;
       if (particles.length < 420) emitTrail(s, tl);
+      if (s.isPlayer && particles.length < 430) {
+        particles.push({ x: tl.x + rand(-5, 5), y: tl.y + rand(-5, 5), vx: rand(-18, 18), vy: rand(-18, 18),
+          life: 0.42, max: 0.42, r: s.thick * 0.42, c: s.skin.glow, bubble: false, ribbon: true });
+      }
       if (time - lastSparkVfx > 0.07 && vfx.length < 36) {
         lastSparkVfx = time;
         spawnVfx('spark', tl.x, tl.y, 28 + s.thick * 0.7);
@@ -892,16 +1067,22 @@ function killEel(s, killer, cause) {
         { r: lootR * rand(0.85, 1.15), v: per / n * 1.3, c: col }, { loot: true, vx: rand(-10, 10), vy: rand(-10, 10) });
     }
   }
-  burst(s.x, s.y, s.skin.glow, 26, 160);
+  burst(s.x, s.y, s.skin.glow, 32, 180);
   spawnVfx('death', s.x, s.y, 70 + s.thick * 2.4);
   if (killer && killer !== s && !killer.dead) killer.kills++;
   if (s.isPlayer) {
     AudioFX.boost(false);
-    AudioFX.playBuf('sfx_kill', 0.75, 0.92);
+    if (!AudioFX.playBuf('takedown', 0.7, 0.92)) AudioFX.playBuf('sfx_kill', 0.75, 0.92);
+    addShake(10, 0.22);
     gameOver(cause);
   } else {
-    if (killer && killer.isPlayer && state === 'play') AudioFX.elim();
-    else if (state === 'play') AudioFX.playBuf('sfx_kill', 0.28, 0.85 + Math.random() * 0.2);
+    if (killer && killer.isPlayer && state === 'play') {
+      AudioFX.elim();
+      addShake(7.5, 0.18);
+      addCamPunch(0.09);
+    } else if (state === 'play') {
+      if (!AudioFX.playBuf('takedown', 0.28, 0.85 + Math.random() * 0.2)) AudioFX.playBuf('sfx_kill', 0.28, 0.85 + Math.random() * 0.2);
+    }
     respawns.push({ t: rand(1.5, 4) });
   }
 }
@@ -1068,8 +1249,11 @@ function checkCollisions(dt) {
         f.dead = true;
         m.score += f.v;
         if (m.isPlayer) careerScore += f.v;
-        if (m.isPlayer && state === 'play') AudioFX.eat(f.v >= 3 || f.loot);
-        if (m.isPlayer && particles.length < 450) burst(f.x, f.y, f.c, 3, 50);
+        if (m.isPlayer && state === 'play') {
+          AudioFX.eat(f.v >= 3 || f.loot);
+          addCamPunch(f.v >= 3 || f.loot ? 0.035 : 0.016);
+        }
+        if (m.isPlayer && particles.length < 450) burst(f.x, f.y, f.c, f.v >= 3 || f.loot ? 10 : 6, 70);
         if (time - lastOrbVfx > 0.05 && vfx.length < 36) { lastOrbVfx = time; spawnVfx('orb', f.x, f.y, 36 + f.r * 4); }
         return;
       }
@@ -1131,6 +1315,9 @@ function update(dt) {
 
   updateLaunch(dt);
   updateCamera(dt);
+  if (shake.t > 0) shake.t = Math.max(0, shake.t - dt);
+  else shake.mag = 0;
+  camPunch = lerp(camPunch, 0, 1 - Math.exp(-dt * 7));
 }
 
 /* ======================= Zones & launch ======================= */
@@ -1184,6 +1371,8 @@ function beginLaunch() {
   player.boostWanted = false;
   showBanner('#1 IN ' + zoneNameFor(tier).toUpperCase() + '!', 'The vortex is rising…', 0);
   AudioFX.vortex();
+  addCamPunch(0.12);
+  addShake(5, 0.28);
 }
 
 function enterNextTier() {
@@ -1212,6 +1401,8 @@ function enterNextTier() {
   spawnArrivalLeviathans();
   camera.x = player.x; camera.y = player.y;
   camera.zoom *= 1.55;
+  addCamPunch(0.16);
+  addShake(6, 0.24);
   beenBehind = false;
   apex = false;
   el.apexBadge.classList.remove('on');
@@ -1286,7 +1477,7 @@ function updateCamera(dt) {
   var sizeFactor = player && !player.dead ? (player.thick - 11) / 26 : 0;
   tz = base * (state === 'menu' ? 0.8 : 1) * lerp(1.0, 0.58, clamp(sizeFactor, 0, 1)) * (tier > 1 ? 0.84 : 1);
   if (state === 'over') tz = base * 0.7;
-  camera.zoom = lerp(camera.zoom, tz, 1 - Math.exp(-dt * 2.5));
+  camera.zoom = lerp(camera.zoom, tz * (1 + camPunch), 1 - Math.exp(-dt * 3.2));
 }
 var camFocus = null;
 
@@ -1295,16 +1486,29 @@ function drawBackground() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(bgCanvas, 0, 0);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  // animated caustic sheet, tinted per tier and kept subtle so worms stay readable
   var tint = tintForTier(tier);
+  // distant abyssal light shafts — slowest parallax layer
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.globalAlpha = 0.16 + 0.05 * Math.sin(time * 0.4);
-  var ox = -camera.x * camera.zoom * 0.15 + time * 6, oy = -camera.y * camera.zoom * 0.15 + time * 3;
+  for (var i = 0; i < 6; i++) {
+    var sway = Math.sin(time * 0.18 + i * 1.4) * 48;
+    var x = VW * (0.04 + i * 0.17) + sway - (camera.x * camera.zoom * 0.035) % (VW + 80);
+    var wdt = 48 + 36 * Math.sin(time * 0.22 + i);
+    var g = ctx.createLinearGradient(0, 0, 0, VH);
+    g.addColorStop(0, tint.ray); g.addColorStop(0.55, hexA(tint.caustic, 0.045)); g.addColorStop(1, 'rgba(40, 120, 220, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(x, -10); ctx.lineTo(x + wdt, -10); ctx.lineTo(x + wdt * 2.4 + 140, VH + 10); ctx.lineTo(x + 70, VH + 10); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  // subtle deep-sea caustic shimmer, mid parallax
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.14 + 0.05 * Math.sin(time * 0.4);
+  var ox = -camera.x * camera.zoom * 0.12 + time * 6, oy = -camera.y * camera.zoom * 0.12 + time * 3;
   if (Assets.ok('caustics')) {
     ctx.imageSmoothingEnabled = false;
     var frame = Math.floor(time * 10) % 16;
-    var tile = 96;
+    var tile = 128;
     var sx = ((ox % tile) + tile) % tile, sy = ((oy % tile) + tile) % tile;
     for (var cy = -tile; cy < VH + tile; cy += tile) {
       for (var cx = -tile; cx < VW + tile; cx += tile) {
@@ -1312,29 +1516,37 @@ function drawBackground() {
       }
     }
     ctx.globalCompositeOperation = 'overlay';
-    ctx.globalAlpha = 0.12;
+    ctx.globalAlpha = 0.10;
     ctx.fillStyle = tint.caustic;
     ctx.fillRect(0, 0, VW, VH);
   } else {
     if (!causticPattern) causticPattern = ctx.createPattern(causticCanvas, 'repeat');
-    ctx.globalAlpha = 0.55 + 0.15 * Math.sin(time * 0.4);
+    ctx.globalAlpha = 0.5 + 0.12 * Math.sin(time * 0.4);
     ctx.translate(ox % 256, oy % 256);
     ctx.scale(2.2, 2.2);
     ctx.fillStyle = causticPattern;
     ctx.fillRect(-300, -300, VW / 2.2 + 600, VH / 2.2 + 600);
   }
   ctx.restore();
-  // light rays from above
+}
+
+function drawPlankton() {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  for (var i = 0; i < 5; i++) {
-    var sway = Math.sin(time * 0.25 + i * 1.7) * 60;
-    var x = VW * (0.1 + i * 0.2) + sway - (camera.x * camera.zoom * 0.08) % VW;
-    var wdt = 60 + 40 * Math.sin(time * 0.3 + i);
-    var g = ctx.createLinearGradient(0, 0, 0, VH);
-    g.addColorStop(0, tint.ray); g.addColorStop(1, 'rgba(40, 120, 220, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.moveTo(x, -10); ctx.lineTo(x + wdt, -10); ctx.lineTo(x + wdt * 2.2 + 120, VH + 10); ctx.lineTo(x + 60, VH + 10); ctx.closePath(); ctx.fill();
+  for (var i = 0; i < plankton.length; i++) {
+    var p = plankton[i];
+    var zf = 0.18 + p.z * 0.22;
+    var px = p.x * VW - camera.x * camera.zoom * zf + Math.sin(time * 0.35 + p.ph) * 18;
+    var py = p.y * VH - camera.y * camera.zoom * zf + time * 6 * p.z + Math.cos(time * 0.28 + p.ph) * 10;
+    px = ((px % VW) + VW) % VW; py = ((py % VH) + VH) % VH;
+    var pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(time * 2.4 + p.ph));
+    var r = p.s * (0.8 + p.z * 0.6);
+    ctx.fillStyle = hexA(p.hue, 0.18 * pulse);
+    ctx.beginPath(); ctx.arc(px, py, r * 2.6, 0, TAU); ctx.fill();
+    ctx.fillStyle = hexA(p.hue, 0.7 * pulse);
+    ctx.beginPath(); ctx.arc(px, py, r * 0.7, 0, TAU); ctx.fill();
+    ctx.fillStyle = hexA('#ffffff', 0.55 * pulse);
+    ctx.beginPath(); ctx.arc(px, py, r * 0.32, 0, TAU); ctx.fill();
   }
   ctx.restore();
 }
@@ -1581,8 +1793,8 @@ function drawEel(s, vb) {
   }
   ctx.restore();
 
-  // fins: pectoral near head + tail fin, undulating
-  var finCol = hexA(colors[0], 0.55);
+  // fins: pectoral near head + tail fin, undulating, with biolume edge glow
+  var finCol = hexA(colors[0], 0.62);
   ctx.save();
   if (n > 6) {
     var pc = circles[3], pn = circles[5];
@@ -1594,7 +1806,7 @@ function drawEel(s, vb) {
       ctx.translate(pc.x, pc.y); ctx.rotate(pa + side * (1.25 + flap));
       ctx.fillStyle = finCol;
       ctx.beginPath(); ctx.ellipse(pr * 1.1, 0, pr * 1.5, pr * 0.55, 0, 0, TAU); ctx.fill();
-      ctx.strokeStyle = hexA(colors[1], 0.6); ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = hexA(s.skin.glow, 0.85); ctx.lineWidth = 1.4; ctx.stroke();
       ctx.restore();
     }
   }
@@ -1605,13 +1817,14 @@ function drawEel(s, vb) {
   var sway = Math.sin(s.phase) * 0.5;
   ctx.save();
   ctx.translate(tc.x, tc.y); ctx.rotate(ta + Math.PI + sway * 0.4);
-  ctx.fillStyle = hexA(colors[colors.length - 1], 0.6);
+  ctx.fillStyle = hexA(colors[colors.length - 1], 0.68);
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.quadraticCurveTo(-tr * 2.5, -tr * 2.2 + sway * tr * 2, -tr * 4.2, -tr * 1.2 + sway * tr * 3);
   ctx.quadraticCurveTo(-tr * 2.8, sway * tr * 2, -tr * 4.2, tr * 1.2 + sway * tr * 3);
   ctx.quadraticCurveTo(-tr * 2.5, tr * 2.2 + sway * tr * 2, 0, 0);
   ctx.fill();
+  ctx.strokeStyle = hexA(s.skin.glow, 0.9); ctx.lineWidth = 1.6; ctx.stroke();
   ctx.restore();
   // dorsal ribbon undulation hint: small side fins along body
   for (i = 8; i < n - 4; i += 6) {
@@ -1689,6 +1902,14 @@ function drawEel(s, vb) {
   hg.addColorStop(0, colors[1 % colors.length]); hg.addColorStop(1, colors[0]);
   ctx.fillStyle = hg;
   ctx.beginPath(); ctx.ellipse(hr * 0.15, 0, hr * 1.35, hr * 1.05, 0, 0, TAU); ctx.fill();
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var headGlow = ctx.createRadialGradient(hr * 0.35, -hr * 0.15, 0, hr * 0.2, 0, hr * 1.6);
+  headGlow.addColorStop(0, hexA(s.skin.glow, 0.38)); headGlow.addColorStop(1, hexA(s.skin.glow, 0));
+  ctx.fillStyle = headGlow; ctx.beginPath(); ctx.ellipse(hr * 0.15, 0, hr * 1.45, hr * 1.15, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = hexA('#ffffff', 0.35); ctx.lineWidth = Math.max(1.2, hr * 0.08);
+  ctx.beginPath(); ctx.ellipse(hr * 0.15, 0, hr * 1.28, hr * 0.98, 0, 0, TAU); ctx.stroke();
+  ctx.restore();
   // eyes track steering
   var look = s.eyeLook;
   drawEyes(ctx, s, hr, look);
@@ -1801,11 +2022,20 @@ function drawVfx() {
   ctx.restore();
 }
 
+function applyWorldShake() {
+  worldTransform();
+  if (shake.t > 0) {
+    var mag = shake.mag * (shake.t / Math.max(0.001, shake.max)) / Math.max(0.45, camera.zoom);
+    ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+  }
+}
 function render() {
   drawBackground();
+  drawPlankton();
   drawSnow(false);
-  worldTransform();
+  applyWorldShake();
   drawGridAndBoundary();
+  if (shake.t > 0) applyWorldShake();
   drawAmbientLife();
   drawFood();
   drawParticles();
@@ -2054,8 +2284,20 @@ window.addEventListener('blur', function () { input.boostKey = false; input.boos
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 document.addEventListener('dblclick', function (e) { e.preventDefault(); });
 
+function toggleMute(e) {
+  if (e) e.stopPropagation();
+  AudioFX.init();
+  var next = !AudioFX.muted;
+  if (!next) AudioFX.setMuted(false);
+  AudioFX.click();
+  if (next) AudioFX.setMuted(true);
+}
 el.muteBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-el.muteBtn.addEventListener('click', function (e) { e.stopPropagation(); AudioFX.init(); AudioFX.setMuted(!AudioFX.muted); });
+el.muteBtn.addEventListener('click', toggleMute);
+if (el.startMuteBtn) {
+  el.startMuteBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  el.startMuteBtn.addEventListener('click', toggleMute);
+}
 
 /* ======================= Skins UI ======================= */
 function skinById(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return SKINS[0]; }
@@ -2083,6 +2325,9 @@ function drawSkinPreview(cv, skin) {
   }
   var hx = w - 16, hy = h / 2 + Math.sin((n - 1) * 0.55) * 6;
   c.fillStyle = skin.colors[0]; c.beginPath(); c.ellipse(hx, hy, 10, 8, 0, 0, TAU); c.fill();
+  c.save(); c.globalCompositeOperation = 'lighter';
+  c.fillStyle = hexA(skin.glow, 0.45); c.beginPath(); c.ellipse(hx, hy, 13, 10, 0, 0, TAU); c.fill();
+  c.restore();
   c.fillStyle = '#fff'; c.beginPath(); c.arc(hx + 3, hy - 4, 2.6, 0, TAU); c.arc(hx + 3, hy + 4, 2.6, 0, TAU); c.fill();
   c.fillStyle = '#03101f'; c.beginPath(); c.arc(hx + 4, hy - 4, 1.3, 0, TAU); c.arc(hx + 4, hy + 4, 1.3, 0, TAU); c.fill();
 }
@@ -2094,6 +2339,7 @@ function buildSkinPicker() {
     d.dataset.id = skin.id;
     d.innerHTML = '<canvas></canvas><div class="sn">' + skin.name + '</div>';
     d.addEventListener('click', function () {
+      AudioFX.init(); AudioFX.click();
       selectedSkin = skin.id; lsSet('abyssalTide.skin', selectedSkin);
       Array.prototype.forEach.call(el.skins.children, function (ch) { ch.classList.toggle('sel', ch.dataset.id === selectedSkin); });
     });
@@ -2113,6 +2359,7 @@ function buildChips(container, list, key) {
     b.dataset.id = opt.id;
     b.textContent = opt.name;
     b.addEventListener('click', function () {
+      AudioFX.init(); AudioFX.click();
       custom[key] = opt.id; lsSet('abyssalTide.' + key, opt.id);
       Array.prototype.forEach.call(container.children, function (ch) { ch.classList.toggle('sel', ch.dataset.id === opt.id); });
     });
@@ -2210,6 +2457,11 @@ function drawPreview(now) {
   hg.addColorStop(0, colors[1 % colors.length]); hg.addColorStop(1, colors[0]);
   c.fillStyle = hg;
   c.beginPath(); c.ellipse(thick * 0.15, 0, thick * 1.35, thick * 1.05, 0, 0, TAU); c.fill();
+  c.save(); c.globalCompositeOperation = 'lighter';
+  var pglow = c.createRadialGradient(thick * 0.3, 0, 0, thick * 0.15, 0, thick * 1.7);
+  pglow.addColorStop(0, hexA(skin.glow, 0.4)); pglow.addColorStop(1, hexA(skin.glow, 0));
+  c.fillStyle = pglow; c.beginPath(); c.ellipse(thick * 0.15, 0, thick * 1.45, thick * 1.12, 0, 0, TAU); c.fill();
+  c.restore();
   drawEyes(c, { eyes: custom.eyes, skin: skin }, thick * 1.02, Math.sin(previewT * 1.7) * 0.5);
   c.restore();
 }
@@ -2221,6 +2473,7 @@ function setHudVisible(v) {
 }
 function startGame() {
   AudioFX.init();
+  AudioFX.startAmbience();
   AudioFX.startMusic();
   var nick = (el.nick.value || '').trim().slice(0, 14);
   lsSet('abyssalTide.nick', el.nick.value || '');
@@ -2276,9 +2529,9 @@ function gameOver(cause) {
   overTimer = setTimeout(function () { overTimer = 0; if (state === 'over') el.overOverlay.classList.remove('hidden'); }, 900);
 }
 el.startBtn.addEventListener('pointerdown', function () { AudioFX.init(); });
-el.startBtn.addEventListener('click', startGame);
+el.startBtn.addEventListener('click', function () { AudioFX.click(); startGame(); });
 el.startOverlay.addEventListener('pointerdown', function () { AudioFX.init(); });
-el.againBtn.addEventListener('click', startGame);
+el.againBtn.addEventListener('click', function () { AudioFX.init(); AudioFX.click(); startGame(); });
 el.nick.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); startGame(); } });
 
 /* ======================= Main loop ======================= */
@@ -2330,7 +2583,10 @@ window.__abyssal = {
     var maxBot = bots.length ? Math.max.apply(null, bots) : 0;
     return { player: player ? player.score : 0, minBot: minBot, maxBot: maxBot, count: bots.length, worldR: WORLD_R, tier: tier, career: careerScore };
   },
-  assets: function () { return { ready: Assets.ready, audio: Object.keys(AudioFX.buffers), unlocked: AudioFX.unlocked }; }
+  assets: function () { return { ready: Assets.ready, audio: Object.keys(AudioFX.buffers), unlocked: AudioFX.unlocked, muted: AudioFX.muted, reachable: AudioFX.reachable, files: AUDIO_FILES }; },
+  mute: function (m) { AudioFX.setMuted(!!m); return AudioFX.muted; },
+  skins: function () { return SKINS.map(function (s) { return s.id; }); },
+  planktonCount: function () { return plankton.length; }
 };
 
 /* ======================= Service worker ======================= */
