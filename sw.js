@@ -1,5 +1,5 @@
 /* Abyssal Tide service worker: cache-first offline play */
-const CACHE = 'abyssal-tide-v3';
+const CACHE = 'abyssal-tide-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -20,7 +20,13 @@ const ASSETS = [
   './assets/sfx_vortex.mp3',
   './assets/sfx_kill.mp3',
   './assets/sfx_crown.mp3',
-  './assets/music_abyss.mp3'
+  './assets/music_abyss.mp3',
+  './assets/audio/audio_manifest.json',
+  './assets/audio/underwater_ambience.mp3',
+  './assets/audio/eat_grow.mp3',
+  './assets/audio/boost_dash.mp3',
+  './assets/audio/takedown.mp3',
+  './assets/audio/ui_click.mp3'
 ];
 
 self.addEventListener('install', (event) => {
